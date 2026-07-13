@@ -1,0 +1,52 @@
+plugins:
+  - rubocop-minitest
+  - rubocop-rake
+
+AllCops:
+  TargetRubyVersion: 3.2
+  NewCops: enable
+  Exclude:
+    - "**/pkg/**/*"
+    - "vendor/**/*"
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/Documentation:
+  Enabled: false
+
+Metrics/MethodLength:
+  Max: 30
+  Exclude:
+    - "**/test/**/*"
+
+Metrics/AbcSize:
+  Max: 35
+  Exclude:
+    - "**/test/**/*"
+
+Metrics/CyclomaticComplexity:
+  Exclude:
+    - "**/test/**/*"
+
+Metrics/PerceivedComplexity:
+  Exclude:
+    - "**/test/**/*"
+
+Metrics/ClassLength:
+  Max: 250
+
+Metrics/BlockLength:
+  Exclude:
+    - "**/test/**/*"
+    - "**/*.gemspec"
+
+Metrics/ParameterLists:
+  CountKeywordArgs: false
+
+Minitest/MultipleAssertions:
+  Enabled: false
+
+Style/OneClassPerFile:
+  Exclude:
+    - "**/test/**/*"
