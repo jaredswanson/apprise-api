@@ -21,12 +21,14 @@ Gem::Specification.new do |spec|
   spec.metadata["changelog_uri"] = "#{spec.homepage}/blob/main/CHANGELOG.md"
   spec.metadata["rubygems_mfa_required"] = "true"
 
-  spec.files = Dir.glob("lib/**/*", base: __dir__) + %w[
+  spec.files = Dir.glob("lib/**/*", base: __dir__) + Dir.glob("exe/*", base: __dir__) + %w[
     apprise-api.gemspec
     README.md
     CHANGELOG.md
     LICENSE
   ]
+  spec.bindir = "exe"
+  spec.executables = Dir.glob("exe/*", base: __dir__).map { |f| File.basename(f) }
   spec.require_paths = ["lib"]
 
   spec.add_dependency "faraday", "~> 2.0"
