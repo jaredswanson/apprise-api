@@ -16,7 +16,7 @@ module Apprise
     # standard error-reporting path in #run.
     class ParseFailure < StandardError; end
 
-    def initialize(client: Apprise::Client.new, output: $stdout, error_output: $stderr)
+    def initialize(client: nil, output: $stdout, error_output: $stderr)
       @client = client
       @output = output
       @error_output = error_output
@@ -65,13 +65,14 @@ module Apprise
     end
 
     def send_notification(options, body)
+      client = @client || Apprise::Client.new
       if options.key
-        @client.notifications.send_stateful(
+        client.notifications.send_stateful(
           options.key, body: body, title: options.title, tag: options.tag,
                        type: options.type, format: options.format
         )
       else
-        @client.notifications.send_stateless(
+        client.notifications.send_stateless(
           body: body, urls: options.urls, title: options.title,
           type: options.type, format: options.format
         )
