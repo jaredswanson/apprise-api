@@ -11,3 +11,4 @@ Gemfile.lock
 /.yardoc/
 /.cc-os/
 /graphify-out/
+/.graphifyignore
