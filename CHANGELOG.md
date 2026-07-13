@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Added `apprise-notify` CLI executable (ported/redesigned from the retired
+  `apprise` gem's `AppriseClient`-based CLI to call this gem's
+  `Apprise::Client#notifications` API instead). Supports stateless sends
+  (`--urls`) and stateful sends (`--key`), with `-b`/`--body`, `-t`/`--title`,
+  `--tag`, `--type`, `--format`, and `-h`/`--help` flags; a positional
+  argument is accepted as a body fallback.
+
 ## 0.1.0
 
 - Initial release: `Apprise::Client` for [caronc/apprise-api](https://github.com/caronc/apprise-api).

@@ -5,10 +5,6 @@ the HTTP server wrapper around the [Apprise](https://github.com/caronc/apprise)
 notification library. Send notifications to 100+ services, and manage
 persistent per-key configuration, over a small typed Ruby interface.
 
-Not to be confused with the sibling `apprise` gem (`AppriseClient`), which
-talks to the Apprise CLI directly. This gem talks to a running apprise-api
-*server* over HTTP.
-
 ## Installation
 
 Add to your Gemfile:
@@ -147,6 +143,32 @@ Note: apprise-api uses `204 No Content` (not `404`) to signal "no
 configuration exists for this key" on the stateful notify, config `get`, and
 URL-listing endpoints. Those resource methods return `nil` in that case
 rather than raising.
+
+## CLI
+
+`apprise-notify` sends a single notification from the command line.
+
+```
+$ apprise-notify -b "message" --urls mailto://user:pass@gmail.com   # stateless
+$ apprise-notify --key my-app -b "message"                          # stateful
+```
+
+Flags:
+
+| flag                  | meaning                                            |
+|------------------------|-----------------------------------------------------|
+| `-b`, `--body BODY`   | message content (or pass as a positional argument) |
+| `-t`, `--title TITLE` | message heading                                    |
+| `--tag TAG`           | target URLs by tag (stateful only)                 |
+| `--type TYPE`         | `info`, `success`, `warning`, or `failure`         |
+| `--format FORMAT`     | `text`, `markdown`, or `html`                      |
+| `--urls URLS`         | comma-separated target URLs (stateless notify)     |
+| `--key KEY`           | persisted configuration key (stateful notify)      |
+| `-h`, `--help`        | show usage                                         |
+
+`--key` sends via `POST /notify/{key}` (stateful); omitting it sends via
+`POST /notify` (stateless), using `--urls`. Configuration (`base_url`,
+`api_key`) is read from the environment, same as `Apprise::Client.new`.
 
 ## Testing
 
