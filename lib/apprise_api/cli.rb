@@ -52,7 +52,9 @@ module Apprise
         opts.banner = USAGE
         opts.on("-b", "--body BODY", "Message content (or pass as a positional argument)") { |v| values[:body] = v }
         opts.on("-t", "--title TITLE", "Message heading") { |v| values[:title] = v }
-        opts.on("--tag TAG", "Target URLs by tag (stateful only)") { |v| values[:tag] = v }
+        opts.on("--tag TAG", "Target URLs by tag (stateful only; required if the server config is locked)") do |v|
+          values[:tag] = v
+        end
         opts.on("--type TYPE", "info, success, warning, or failure") { |v| values[:type] = v }
         opts.on("--format FORMAT", "text, markdown, or html") { |v| values[:format] = v }
         opts.on("--urls URLS", "Comma-separated target URLs (stateless notify)") { |v| values[:urls] = v }

@@ -159,7 +159,7 @@ Flags:
 |------------------------|-----------------------------------------------------|
 | `-b`, `--body BODY`   | message content (or pass as a positional argument) |
 | `-t`, `--title TITLE` | message heading                                    |
-| `--tag TAG`           | target URLs by tag (stateful only)                 |
+| `--tag TAG`           | target URLs by tag (stateful only); required if the server config is locked |
 | `--type TYPE`         | `info`, `success`, `warning`, or `failure`         |
 | `--format FORMAT`     | `text`, `markdown`, or `html`                      |
 | `--urls URLS`         | comma-separated target URLs (stateless notify)     |
@@ -169,6 +169,27 @@ Flags:
 `--key` sends via `POST /notify/{key}` (stateful); omitting it sends via
 `POST /notify` (stateless), using `--urls`. Configuration (`base_url`,
 `api_key`) is read from the environment, same as `Apprise::Client.new`.
+
+### A locked server requires a tag
+
+If the server runs with `APPRISE_CONFIG_LOCK=yes`, every stateful send must
+name a tag. Server images since about 2026-09-27 enforce this.
+
+```
+$ apprise-notify --key my-app --tag ops -b "message"
+```
+
+```ruby
+client.notifications.send_stateful("my-app", body: "message", tag: "ops")
+```
+
+The target in the server's config file must have the same tag, for example
+`ops=slack://Token/Path`.
+
+| result | meaning                                                        |
+|--------|----------------------------------------------------------------|
+| 400    | no tag sent, or the tag is `all`                               |
+| 424    | the tag matches no target, or the target did not accept the message |
 
 ## Testing
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Documented in the README and `--help` that a stateful send must name a tag
+  when the server runs with `APPRISE_CONFIG_LOCK=yes`.
+
 ## 0.2.0
 
 - Added `apprise-notify` CLI executable (ported/redesigned from the retired
